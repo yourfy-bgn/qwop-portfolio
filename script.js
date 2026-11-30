@@ -38,11 +38,41 @@ function animate() {
             star.z = canvas.width;
         }
 
-        const sx = (star.x / star.z) * canvas.width + canvas.width / 2;
-        const sy = (star.y / star.z) * canvas.width + canvas.height / 2;
+        // 星の現在位置
+        const sx = (star.x / star.z) * canvas.width
+                   + canvas.width / 2;
 
-        const radius = (1 - star.z / canvas.width) * 3;
+        const sy = (star.y / star.z) * canvas.width
+                   + canvas.height / 2;
 
+        // 星の少し後方の位置
+        const tailZ = star.z + 30;
+
+        const tx = (star.x / tailZ) * canvas.width
+                   + canvas.width / 2;
+
+        const ty = (star.y / tailZ) * canvas.width
+                   + canvas.height / 2;
+
+        // 星の大きさ
+        const radius = Math.max(0, (1 - star.z / canvas.width) * 2);
+
+        // 光の軌跡を描画
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(sx, sy);
+        const gradient = ctx.createLinearGradient(tx, ty, sx, sy);
+
+        gradient.addColorStop(0, "rgba(100, 170, 255, 0)");
+        gradient.addColorStop(1, "rgba(230, 245, 255, 1)");
+
+        ctx.strokeStyle = gradient;
+        ctx.lineWidth = radius;
+        if (radius > 0) {
+            ctx.stroke();
+        }
+
+        // 星本体を描画
         ctx.beginPath();
         ctx.arc(sx, sy, radius, 0, Math.PI * 2);
         ctx.fillStyle = "white";
@@ -51,5 +81,4 @@ function animate() {
 
     requestAnimationFrame(animate);
 }
-
 animate();
