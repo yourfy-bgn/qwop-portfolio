@@ -3,6 +3,16 @@ const ctx = canvas.getContext("2d");
 
 let stars = [];
 const numStars = 300;
+let mouseX = window.innerWidth / 2;
+let mouseY = window.innerHeight / 2;
+
+let centerX = mouseX;
+let centerY = mouseY;
+
+window.addEventListener("mousemove", function(event) {
+    mouseX = event.clientX;
+    mouseY = event.clientY;
+});
 
 function resizeCanvas() {
     canvas.width = window.innerWidth;
@@ -26,6 +36,8 @@ function createStars() {
 createStars();
 
 function animate() {
+    centerX += (mouseX - centerX) * 0.03;
+    centerY += (mouseY - centerY) * 0.03;
     ctx.fillStyle = "black";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -40,19 +52,19 @@ function animate() {
 
         // 星の現在位置
         const sx = (star.x / star.z) * canvas.width
-                   + canvas.width / 2;
+                + centerX;
 
         const sy = (star.y / star.z) * canvas.width
-                   + canvas.height / 2;
+                + centerY;
 
         // 星の少し後方の位置
         const tailZ = star.z + 30;
 
         const tx = (star.x / tailZ) * canvas.width
-                   + canvas.width / 2;
+                + centerX;
 
         const ty = (star.y / tailZ) * canvas.width
-                   + canvas.height / 2;
+                + centerY;
 
         // 星の大きさ
         const radius = Math.max(0, (1 - star.z / canvas.width) * 2);
