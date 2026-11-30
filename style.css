@@ -1,0 +1,173 @@
+body {
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+h1 {
+    text-align: center;
+    background: linear-gradient(to right, cyan, purple);
+    background-clip: text;
+    color: transparent;
+    letter-spacing: 5px;
+}
+
+h2 {
+    color: cyan;
+    font-size: 30px;
+    margin-top: 40px;
+    border-bottom: 3px solid gray;
+    padding-bottom: 3px;
+    letter-spacing: 1px;
+    scroll-margin-top: 80px;
+}
+
+.project-card {
+    background-color: rgb(31, 36, 36);
+    padding: 17px;
+    margin-bottom: 20px;
+    border: 1px cyan solid;
+    border-radius: 20px;
+    transition: 0.2s;
+}
+
+.project-card:hover {
+    background-color: rgb(40, 59, 59);
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px cyan;
+}
+
+.interests-card {
+    background-color: rgb(31, 36, 36);
+    padding: 3px;
+    margin-bottom: 20px;
+    border: 1px cyan solid;
+    border-radius: 20px;
+    flex: 1;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.interests-container {
+    display: flex;
+    gap: 20px;
+}
+
+.interests-card:hover {
+    background-color: rgb(40, 59, 59);
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px cyan;
+}
+
+.tech-stack-container {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.tech {
+    background-color: rgb(31, 36, 36);
+    padding: 15px;
+    border: 1px solid cyan;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.python {
+    color:rgb(183, 114, 247);
+    border: 1px blueviolet solid;
+    
+}
+
+.html {
+    color: orange;
+    border: 1px orange solid;
+}
+
+.css {
+    color:chartreuse;
+    border: 1px chartreuse solid;
+}
+
+.tech:hover {
+    background-color: rgb(40, 59, 59);
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px currentColor;
+}
+
+.QWOP-container {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.QWOP-image {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid cyan;
+}
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: black;
+    padding: 15px 0;
+    border-bottom: 1px solid cyan;
+}
+
+.navigation a {
+    color: white;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.navigation a:hover {
+    color: cyan;
+    text-shadow: 0 0 10px cyan;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 25px;
+        letter-spacing: 2px;
+    }
+
+    h2 {
+        font-size: 23px;
+        scroll-margin-top: 120px;
+    }
+
+    .navigation {
+        gap: 10px;
+        font-size: 13px;
+    }
+
+    .interests-container {
+        flex-wrap: wrap;
+    }
+
+    .interests-card {
+        flex: 1 1 40%;
+    }
+}
